@@ -8,5 +8,5 @@ const userSchema = mongoose.Schema({
     image:{type: String, default: ''}
 });
 
-const userModel = mongoose.model('User', userSchema);
-export default userModel;
+const User = mongoose.model('User', userSchema);
+export default User;
