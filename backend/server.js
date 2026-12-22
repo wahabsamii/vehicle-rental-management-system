@@ -3,11 +3,13 @@ import express from 'express';
 import dbConnect from './config/db.js';
 import authRoutes from './routes/auth.routes.js'
 import cookieParser from 'cookie-parser';
+import connectCloudinary from './config/cloudinary.js';
 
 const app = express();
 app.use(cookieParser());
 
 dbConnect();
+connectCloudinary();
 
 app.get('/', (req,res) => {
     res.json({
