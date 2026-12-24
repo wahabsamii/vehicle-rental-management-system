@@ -2,6 +2,7 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import colors from "../utils/colors";
+import Logo from '../assets/images/logo.png';
 
 function Header() {
   const primary = colors.primary || "#5936E8";
@@ -21,17 +22,7 @@ function Header() {
 
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 shrink-0 text-black">
-          <svg
-            viewBox="0 0 40 40"
-            className="w-10 h-10"
-            fill="currentColor"
-          >
-            <path d="M7 25.5 5.5 22l2-8.5c.5-2 2.2-3.5 4.3-3.5h16.4c2.1 0 3.8 1.5 4.3 3.5l2 8.5-1.5 3.5v6h-4v-3H11v3H7v-6Zm3-4h20l-1.5-7H11.5L10 21.5Zm2-3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm16 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM11 7h18l2 2H9l2-2Z" />
-          </svg>
-
-          <span className="text-[15px] font-bold whitespace-nowrap">
-            Car Rental
-          </span>
+          <img src={Logo} width={260}/>
         </Link>
 
         {/* Navigation */}
