@@ -8,8 +8,8 @@ import { useSelector } from "react-redux";
 function Header() {
   const primary = colors.primary || "#5936E8";
   const secondary = colors.secondary || "#FF9D0A";
-  const { currentUser } = useSelector((state) => state.user);
-  console.log(currentUser);
+  const { currentUser, isAuth } = useSelector((state) => state.user);
+  // console.log(currentUser);
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -77,7 +77,21 @@ function Header() {
           </a>
 
           {/* Login & Register */}
+          {
+            isAuth ? 
+            <div className="flex items-center gap-2">
+              <Link
+              to="/login"
+              className="px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 hover:bg-red-100"
+              style={{ color: primary }}
+            >
+              Logout
+            </Link>
+            
+          </div> : 
+
           <div className="flex items-center gap-2">
+            
             <Link
               to="/login"
               className="px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 hover:bg-gray-100"
@@ -93,7 +107,9 @@ function Header() {
             >
               Signup
             </Link>
+            
           </div>
+          }
         </div>
 
       </div>

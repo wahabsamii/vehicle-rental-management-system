@@ -2,7 +2,7 @@ import React from 'react'
 
 function DownloadSection() {
   return (
-    <div>DownloadSection</div>
+    <div>Download Section</div>
   )
 }
 
