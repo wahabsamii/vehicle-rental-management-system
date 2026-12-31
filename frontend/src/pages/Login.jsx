@@ -4,6 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { SERVER_URL } from "../utils/api";
 import colors from "../utils/colors";
+import { useDispatch } from "react-redux";
+import { signInSuccess } from "../redux/user/userSlice";
+import { toast } from "react-toastify";
 
 function Login() {
   const navigate = useNavigate();
@@ -13,6 +16,7 @@ function Login() {
     password: "",
   });
 
+  const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -42,7 +46,10 @@ function Login() {
         { withCredentials: true }
       );
 
+
       if (data.success) {
+        dispatch(signInSuccess(data.user));
+        toast.success(data.message || 'Login Successfully');
         navigate("/");
       } else {
         setError(data.message || "Invalid email or password.");

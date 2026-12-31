@@ -8,9 +8,11 @@ import About from './pages/About';
 import Vehicles from './pages/Vehicles';
 import Details from './pages/Details';
 import Contact from './pages/Contact';
-
+import { ToastContainer } from 'react-toastify';
 function App() {
   return (
+    <>
+    <ToastContainer />
     <BrowserRouter>
       <Routes>
          <Route path='/' Component={Home }/>
@@ -24,6 +26,7 @@ function App() {
       </Routes>
     
     </BrowserRouter>
+    </>
   )
 }
 

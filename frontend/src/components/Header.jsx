@@ -3,10 +3,13 @@ import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import colors from "../utils/colors";
 import Logo from '../assets/images/logo.png';
+import { useSelector } from "react-redux";
 
 function Header() {
   const primary = colors.primary || "#5936E8";
   const secondary = colors.secondary || "#FF9D0A";
+  const { currentUser } = useSelector((state) => state.user);
+  console.log(currentUser);
 
   const navLinks = [
     { name: "Home", path: "/" },
