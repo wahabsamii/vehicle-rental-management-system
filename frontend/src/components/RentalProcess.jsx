@@ -1,5 +1,5 @@
 import React from 'react';
-
+import processImage from '../assets/images/rental-process.jfif';
 const steps = [
   {
     id: 1,
@@ -36,7 +36,7 @@ function RentalProcess() {
           {/* Left Image */}
           <div className="w-full">
             <img
-              src="/images/rental-process.jpg"
+              src={processImage}
               alt="Customer receiving a rental car"
               className="w-full h-[350px] lg:h-[500px] object-cover rounded-2xl"
             />
