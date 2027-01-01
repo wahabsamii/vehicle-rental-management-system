@@ -1,9 +1,8 @@
 const colors = {
     primary: '#5937E0',
-    secondary: '#FF9E0C',
-    white: '#ffffff',
-    black: '#000000',
-    text: '#4A4A4A'
+    background: '#F7F8FC',
+    surface: '#ffffff',
+    text: '#111827'
 }
 
 export default colors;
